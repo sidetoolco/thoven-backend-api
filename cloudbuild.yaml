@@ -1,0 +1,54 @@
+steps:
+- name: gcr.io/cloud-builders/docker
+  args:
+    - build
+    - '-t'
+    - gcr.io/thoven-prod/thoven-backend:$SHORT_SHA
+    - '-t'
+    - gcr.io/thoven-prod/thoven-backend:latest
+    - .
+- name: gcr.io/cloud-builders/docker
+  args:
+    - push
+    - gcr.io/thoven-prod/thoven-backend:$SHORT_SHA
+- name: gcr.io/cloud-builders/docker
+  args:
+    - push
+    - gcr.io/thoven-prod/thoven-backend:latest
+- name: gcr.io/google.com/cloudsdktool/cloud-sdk
+  entrypoint: gcloud
+  args:
+    - run
+    - deploy
+    - thoven-backend
+    - --image
+    - gcr.io/thoven-prod/thoven-backend:$SHORT_SHA
+    - --region
+    - us-central1
+    - --port
+    - '3000'
+    - --platform
+    - managed
+    - --allow-unauthenticated
+    - --quiet
+    - --set-env-vars
+    - "^@^RAILS_ENV=production@RAILS_SERVE_STATIC_FILES=true@RAILS_LOG_TO_STDOUT=true@CORS_ORIGINS=https://teachingwiththoven.com,https://thoven-frontend-1066472777403.us-central1.run.app,https://thoven.co"
+    - --set-secrets
+    - RAILS_MASTER_KEY=rails-master-key:latest,DATABASE_URL=database-url:latest,DEVISE_JWT_SECRET_KEY=devise-jwt-secret-key:latest
+    - --cpu
+    - '1'
+    - --memory
+    - '512Mi'
+    - --timeout
+    - '900'
+    - --max-instances
+    - '10'
+    - --min-instances
+    - '0'
+    - --add-cloudsql-instances
+    - thoven-prod:us-central1:thoven-pg
+images:
+- gcr.io/thoven-prod/thoven-backend:$SHORT_SHA
+- gcr.io/thoven-prod/thoven-backend:latest
+options:
+  logging: CLOUD_LOGGING_ONLY
