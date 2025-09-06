@@ -68,5 +68,5 @@ group :test do
   # JSON matchers for API testing
   gem "json_matchers", "~> 0.11"
   # Shoulda matchers for cleaner testing
-  gem "shoulda-matchers", "~> 5.3"
+  gem "shoulda-matchers", "~> 6.5"
 end
