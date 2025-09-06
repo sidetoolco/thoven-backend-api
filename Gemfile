@@ -23,7 +23,7 @@ gem "devise-jwt", "~> 0.12"
 
 # Google Calendar API
 gem "google-apis-calendar_v3", "~> 0.31.0"
-gem "signet", "~> 0.17.0"
+gem "signet", "~> 0.21.0"
 
 # Environment variables
 gem "dotenv-rails", "~> 2.8"
