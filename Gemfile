@@ -64,7 +64,7 @@ end
 
 group :test do
   # Database cleaner for test database cleanup
-  gem "database_cleaner-active_record", "~> 2.1"
+  gem "database_cleaner-active_record", "~> 2.2"
   # JSON matchers for API testing
   gem "json_matchers", "~> 0.11"
   # Shoulda matchers for cleaner testing
